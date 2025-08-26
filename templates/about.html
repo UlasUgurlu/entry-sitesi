@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda - ForumSitesi</title>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    {% include 'base.html' %}
+    
+    <div class="container my-4">
+        <h1 class="mb-4">Hakkımızda</h1>
+        <p>ForumSitesi, kullanıcıların düşüncelerini, deneyimlerini ve bilgilerini paylaşabilecekleri bir platformdur. Amacımız, farklı konularda tartışmalar başlatmak ve bilgi alışverişini teşvik etmektir.</p>
+        <p>Topluluğumuz, çeşitli kategorilerdeki içeriklerle zenginleşmektedir. Herkesin katılımına açıktır ve kullanıcılarımızın katkılarıyla büyümekteyiz.</p>
+        <p>Bizimle birlikte bu yolculuğa çıkmak için kaydolun veya giriş yapın!</p>
+    </div>
+
+    {% block content %}{% endblock %}
+    
+    {% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSS - ForumSitesi</title>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    {% include 'base.html' %}
+    
+    <div class="container my-4">
+        <h1 class="mb-4">Sıkça Sorulan Sorular (SSS)</h1>
+        <div class="faq-item">
+            <h5>1. ForumSitesi nedir?</h5>
+            <p>ForumSitesi, kullanıcıların düşüncelerini, deneyimlerini ve bilgilerini paylaşabildiği bir platformdur.</p>
+        </div>
+        <div class="faq-item">
+            <h5>2. Nasıl kayıt olabilirim?</h5>
+            <p>Kayıt olmak için ana sayfadaki "Kayıt Ol" butonuna tıklayın ve gerekli bilgileri doldurun.</p>
+        </div>
+        <div class="faq-item">
+            <h5>3. Giriş yaparken sorun yaşıyorum, ne yapmalıyım?</h5>
+            <p>Giriş yaparken sorun yaşıyorsanız, şifrenizi sıfırlamak için "Şifremi Unuttum" seçeneğini kullanabilirsiniz.</p>
+        </div>
+        <div class="faq-item">
+            <h5>4. Nasıl yeni bir gönderi oluşturabilirim?</h5>
+            <p>Gönderi oluşturmak için kullanıcı panelinizden "Yeni Gönderi" seçeneğine tıklayın ve formu doldurun.</p>
+        </div>
+        <div class="faq-item">
+            <h5>5. Forumda nasıl etkileşimde bulunabilirim?</h5>
+            <p>Diğer kullanıcıların gönderilerine yorum yaparak veya beğenerek etkileşimde bulunabilirsiniz.</p>
+        </div>
+    </div>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

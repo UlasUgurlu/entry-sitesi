@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ForumSitesi</title>
+    {% include 'base.html' %}
+</head>
+<body>
+    <div class="container my-4">
+        <h1 class="mb-4">Kullanıcı Paneli</h1>
+        <div class="row">
+            <div class="col-md-12">
+                <h2>Girişlerim</h2>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Başlık</th>
+                            <th>Tarih</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for entry in entries %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td><a href="{{ url_for('entry_detail', entry_id=entry.id) }}">{{ entry.title }}</a></td>
+                            <td>{{ entry.date_posted.strftime('%Y-%m-%d') }}</td>
+                            <td>
+                                <a href="{{ url_for('edit_entry', entry_id=entry.id) }}" class="btn btn-warning btn-sm">Düzenle</a>
+                                <a href="{{ url_for('delete_entry', entry_id=entry.id) }}" class="btn btn-danger btn-sm">Sil</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center">Henüz girişiniz yok.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    <a href="{{ url_for('new_entry') }}" class="btn btn-primary mt-4">Yeni Giriş Ekle</a>
+    </div>
+</body>
+</html>

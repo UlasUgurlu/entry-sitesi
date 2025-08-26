@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeni Giriş - ForumSitesi</title>
+    {% include 'base.html' %}
+</head>
+<body>
+    <div class="container my-4">
+        <h2 class="mb-4">{% if entry %}Gönderi Düzenle{% else %}Yeni Giriş Gönder{% endif %}</h2>
+        <form method="POST" action="{{ url_for('edit_entry', entry_id=entry.id) if entry else url_for('new_entry') }}">
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                {{ form.title.label(class="form-label") }}
+                {{ form.title(class="form-control", value=entry.title if entry else "") }}
+                {% for error in form.title.errors %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form.content.label(class="form-label") }}
+                {{ form.content(class="form-control", rows=5) }}
+                {% for error in form.content.errors %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form.category.label(class="form-label") }}
+                {{ form.category(class="form-select") }}
+                {% for error in form.category.errors %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-primary">{% if entry %}Güncelle{% else %}Gönder{% endif %}</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">İptal</a>
+        </form>
+    </div>
+</body>
+</html>

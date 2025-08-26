@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popüler - ForumSitesi</title>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    {% extends 'base.html' %}
+
+    {% block content %}
+    <div class="hero-section text-center">
+        <h1 class="display-4">Popüler Gönderiler</h1>
+        <p class="lead">En çok etkileşim alan gönderileri keşfedin.</p>
+    </div>
+
+    <div class="row">
+        {% for entry in popular_entries %}
+        <div class="col-md-4 mb-4">
+            <div class="card entry-card">
+                <img src="{{ entry.image_url }}" class="card-img-top" alt="{{ entry.title }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ entry.title }}</h5>
+                    <p class="card-text">{{ entry.content[:100] }}...</p>
+                    <a href="{{ url_for('entry_detail', entry_id=entry.id) }}" class="btn btn-primary">Devamını Oku</a>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">Beğeni: {{ entry.likes }}</small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endblock %}
+</body>
+</html>

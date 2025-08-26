@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}Ana Sayfa{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <!-- Hero Section -->
+    <div class="hero-section text-white text-center py-5 mb-5" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{{ url_for('static', filename='img/hero-bg.jpg') }}') center/cover;">
+        <div class="container py-5">
+            <h1 class="display-4 mb-4" data-aos="fade-up">Hoş Geldiniz!</h1>
+            <p class="lead mb-4" data-aos="fade-up" data-aos-delay="100">
+                Bilgi paylaşımı ve tartışma platformuna katılın, fikirlerinizi paylaşın.
+            </p>
+            {% if not current_user.is_authenticated %}
+            <div data-aos="fade-up" data-aos-delay="200">
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-3">
+                    <i class="bi bi-person-plus me-2"></i>Kayıt Ol
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Giriş Yap
+                </a>
+            </div>
+            {% else %}
+            <div data-aos="fade-up" data-aos-delay="200">
+                <a href="{{ url_for('new_entry') }}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-plus-lg me-2"></i>Yeni Entry Ekle
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container py-4">
+        <!-- Category Navigation -->
+        <div class="row mb-5" data-aos="fade-up">
+            <div class="col-12">
+                <div class="category-nav d-flex flex-wrap justify-content-center gap-2">
+                    <a href="{{ url_for('categories') }}" 
+                       class="btn btn-outline-primary category-btn">
+                        <i class="bi bi-grid-3x3-gap me-2"></i>Tüm Kategoriler
+                    </a>
+                    <a href="{{ url_for('category', category_name='Teknoloji') }}" 
+                       class="btn btn-outline-info category-btn">
+                        <i class="bi bi-laptop me-2"></i>Teknoloji
+                    </a>
+                    <a href="{{ url_for('category', category_name='Spor') }}" 
+                       class="btn btn-outline-success category-btn">
+                        <i class="bi bi-trophy me-2"></i>Spor
+                    </a>
+                    <a href="{{ url_for('category', category_name='Eğlence') }}" 
+                       class="btn btn-outline-warning category-btn">
+                        <i class="bi bi-controller me-2"></i>Eğlence
+                    </a>
+                    <a href="{{ url_for('category', category_name='Bilim') }}" 
+                       class="btn btn-outline-danger category-btn">
+                        <i class="bi bi-lightbulb me-2"></i>Bilim
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Entries -->
+        <h2 class="section-title mb-4" data-aos="fade-up">
+            <i class="bi bi-star-fill text-warning me-2"></i>
+            Öne Çıkan Entryler
+        </h2>
+        <div class="row g-4 mb-5">
+            {% for entry in entries[:3] %}
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                <div class="card h-100 shadow-sm featured-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-primary">{{ entry.category }}</span>
+                            <small class="text-muted">{{ entry.date_posted.strftime('%d.%m.%Y') }}</small>
+                        </div>
+                        <h5 class="card-title">
+                            <a href="{{ url_for('entry_detail', entry_id=entry.id) }}" 
+                               class="text-decoration-none text-dark">
+                                {{ entry.title }}
+                            </a>
+                        </h5>
+                        <p class="card-text text-muted">{{ entry.content[:150] }}...</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <img src="{{ url_for('static', filename='img/profiles/' + entry.author.profile_picture) }}" 
+                                     alt="{{ entry.author.username }}" 
+                                     class="rounded-circle me-2"
+                                     style="width: 24px; height: 24px; object-fit: cover;">
+                                <small>{{ entry.author.username }}</small>
+                            </div>
+                            <div>
+                                <i class="bi bi-chat-dots text-muted"></i>
+                                <small class="ms-1">{{ entry.comments|length }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Latest Entries -->
+        <div class="row">
+            <div class="col-lg-8">
+                <h2 class="section-title mb-4" data-aos="fade-up">
+                    <i class="bi bi-clock-history me-2"></i>
+                    Son Entryler
+                </h2>
+                {% for entry in entries[3:] %}
+                <div class="card mb-4 shadow-sm entry-card" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-primary">{{ entry.category }}</span>
+                            <small class="text-muted">{{ entry.date_posted.strftime('%d.%m.%Y %H:%M') }}</small>
+                        </div>
+                        <h5 class="card-title">
+                            <a href="{{ url_for('entry_detail', entry_id=entry.id) }}" 
+                               class="text-decoration-none text-dark">
+                                {{ entry.title }}
+                            </a>
+                        </h5>
+                        <p class="card-text">{{ entry.content[:200] }}...</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <img src="{{ url_for('static', filename='img/profiles/' + entry.author.profile_picture) }}" 
+                                     alt="{{ entry.author.username }}" 
+                                     class="rounded-circle me-2"
+                                     style="width: 32px; height: 32px; object-fit: cover;">
+                                <div>
+                                    <h6 class="mb-0">{{ entry.author.username }}</h6>
+                                    <small class="text-muted">
+                                        <i class="bi bi-chat-dots"></i>
+                                        {{ entry.comments|length }} yorum
+                                    </small>
+                                </div>
+                            </div>
+                            <a href="{{ url_for('entry_detail', entry_id=entry.id) }}" 
+                               class="btn btn-outline-primary btn-sm">
+                                Devamını Oku
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="col-lg-4">
+                <!-- Popular Users -->
+                <div class="card shadow-sm mb-4" data-aos="fade-left">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">
+                            <i class="bi bi-people-fill me-2"></i>
+                            Aktif Yazarlar
+                        </h5>
+                        {% for user in active_users %}
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="{{ url_for('static', filename='img/profiles/' + user.profile_picture) }}" 
+                                 alt="{{ user.username }}" 
+                                 class="rounded-circle me-2"
+                                 style="width: 40px; height: 40px; object-fit: cover;">
+                            <div>
+                                <h6 class="mb-0">{{ user.username }}</h6>
+                                <small class="text-muted">{{ user.entries|length }} entry</small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="card shadow-sm mb-4" data-aos="fade-left" data-aos-delay="100">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">
+                            <i class="bi bi-graph-up me-2"></i>
+                            İstatistikler
+                        </h5>
+                        <div class="d-flex justify-content-between mb-3">
+                            <div class="text-center">
+                                <h3 class="mb-0">{{ entries|length }}</h3>
+                                <small class="text-muted">Entry</small>
+                            </div>
+                            <div class="text-center">
+                                <h3 class="mb-0">{{ total_comments }}</h3>
+                                <small class="text-muted">Yorum</small>
+                            </div>
+                            <div class="text-center">
+                                <h3 class="mb-0">{{ total_users }}</h3>
+                                <small class="text-muted">Üye</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Category button hover effect
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    categoryBtns.forEach(btn => {
+        btn.addEventListener('mouseenter', () => {
+            btn.classList.add('animate__animated', 'animate__pulse');
+        });
+        btn.addEventListener('animationend', () => {
+            btn.classList.remove('animate__animated', 'animate__pulse');
+        });
+    });
+});
+</script>
+{% endblock %}
